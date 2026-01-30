@@ -1,0 +1,537 @@
+/* 导入字体 - 霓虹赛博朋克风格 */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Courier+New&family=Fira+Code:wght@400;500&display=swap');
+
+/* CSS变量系统 */
+:root {
+  /* === 虚空底色 === */
+  --bg-void: #21174B;        /* 深邃主背景 */
+  --bg-panel: #0A0A14;       /* 面板基底（近黑） */
+  --bg-code: #1E1E2E;        /* 代码区深灰 */
+  --bg-overlay: rgba(10, 10, 20, 0.85);
+
+  /* === 霓虹光谱 === */
+  --neon-pink: #CC54D0;      /* 主霓虹品红 */
+  --neon-cyan: #6AAFF2;      /* 主霓虹青蓝 */
+  --neon-purple: #4A42AE;    /* 蓝紫辅色 */
+  --soft-pink: #EBA4D2;      /* 柔粉高亮 */
+  --alert-yellow: #F7D967;   /* 警告/成就黄 */
+
+  /* === 发光层级 === */
+  --glow-soft: 0 0 10px;
+  --glow-medium: 0 0 20px;
+  --glow-hard: 0 0 40px;
+  --glow-pulse: 0 0 60px;
+
+  /* === 故障艺术 === */
+  --glitch-offset: 2px;
+  --scan-line: rgba(106, 175, 242, 0.1);
+
+  /* === 字体系统 === */
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  --font-code: 'Courier New', 'Fira Code', monospace;
+  --font-hud: 'Rajdhani', 'Arial Narrow', sans-serif;
+
+  /* === 动效参数 === */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --pulse-speed: 2s;
+}
+
+/* 重置样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 根字体设置 */
+html {
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* 基础样式 */
+body {
+  font-family: var(--font-hud);
+  background-color: var(--bg-void);
+  color: var(--soft-pink);
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+/* 赛博朋克背景效果 - 全局背景 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #21174B;
+  background-image:
+    radial-gradient(ellipse, rgba(204, 84, 208, 0.1) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.05) 0px,
+      rgba(0, 0, 0, 0.05) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  background-size: 100% 100%, 100% 4px;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* 赛博朋克扫描线动画 */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%
+  );
+  background-size: 100% 4px;
+  animation: scanline 8s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+/* 屏幕边缘效果 - 霓虹发光边框 */
+body {
+  box-shadow:
+    inset 0 0 50px rgba(204, 84, 208, 0.1),
+    0 0 100px rgba(204, 84, 208, 0.05);
+}
+
+/* 赛博朋克边框 */
+.pixel-border {
+  position: relative;
+  border: 2px solid #CC54D0; /* 品红边框 */
+  box-shadow:
+    0 0 0 1px #0A0A14,
+    0 0 0 3px #CC54D0,
+    0 0 20px rgba(204, 84, 208, 0.7);
+}
+
+.pixel-border::before,
+.pixel-border::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #CC54D0;
+  background-color: #0A0A14;
+}
+
+.pixel-border::before {
+  top: -4px;
+  left: -4px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.pixel-border::after {
+  bottom: -4px;
+  right: -4px;
+  border-left: none;
+  border-top: none;
+}
+
+/* 赛博朋克按钮 */
+.pixel-button {
+  position: relative;
+  display: inline-block;
+  padding: 12px 24px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #000000;
+  background-color: #6AAFF2; /* 亮青蓝按钮 */
+  border: 2px solid #CC54D0; /* 品红边框 */
+  box-shadow:
+    0 4px 0 #CC54D0,
+    0 0 15px rgba(106, 175, 242, 0.8);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.pixel-button:hover {
+  background-color: #EBA4D2; /* 浅粉色按钮 */
+  box-shadow:
+    0 4px 0 #CC54D0,
+    0 0 25px rgba(235, 164, 210, 0.9);
+}
+
+.pixel-button:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 0 0 #CC54D0,
+    0 0 10px rgba(235, 164, 210, 0.5);
+}
+
+.pixel-button:disabled {
+  background-color: #4A42AE; /* 蓝紫色禁用按钮 */
+  color: #EBA4D2;
+  cursor: not-allowed;
+  box-shadow:
+    0 4px 0 #21174B,
+    0 0 10px rgba(74, 66, 174, 0.5);
+}
+
+.pixel-button:disabled:active {
+  transform: translateY(0);
+  box-shadow:
+    0 4px 0 #21174B,
+    0 0 10px rgba(74, 66, 174, 0.5);
+}
+
+/* 故障文本动画 - 增强版 */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  animation: glitch-1 0.3s infinite;
+  color: #CC54D0; /* 品红故障效果 */
+  z-index: -1;
+}
+
+.glitch-text::after {
+  animation: glitch-2 0.3s infinite;
+  color: #6AAFF2; /* 亮青蓝故障效果 */
+  z-index: -2;
+}
+
+@keyframes glitch-1 {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes glitch-2 {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(2px, -2px);
+  }
+  40% {
+    transform: translate(2px, 2px);
+  }
+  60% {
+    transform: translate(-2px, -2px);
+  }
+  80% {
+    transform: translate(-2px, 2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+/* 代码雨背景 - 赛博朋克风格 */
+.background-matrix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: -3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.matrix-column {
+  position: absolute;
+  top: -100vh;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  color: #6AAFF2; /* 亮青蓝代码雨 */
+  opacity: 0.5;
+  animation: matrix-fall linear infinite;
+}
+
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-100vh);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* 霓虹发光效果 */
+.neon-glow {
+  text-shadow:
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 15px currentColor,
+    0 0 20px currentColor;
+}
+
+/* 全息投影效果 */
+.holographic {
+  background: rgba(106, 175, 242, 0.1);
+  border: 1px solid rgba(106, 175, 242, 0.3);
+  box-shadow:
+    0 0 10px rgba(106, 175, 242, 0.3),
+    inset 0 0 20px rgba(106, 175, 242, 0.1);
+}
+
+/* 渐变边框 */
+.gradient-border {
+  position: relative;
+  background: #0A0A14;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #CC54D0, #6AAFF2, #F7D967, #CC54D0);
+  border-radius: inherit;
+  z-index: -1;
+  animation: gradient-rotate 3s linear infinite;
+}
+
+@keyframes gradient-rotate {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  .pixel-button {
+    padding: 8px 16px;
+    font-size: 10px;
+  }
+
+  .glitch-text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 12px;
+  }
+
+  .pixel-button {
+    padding: 6px 12px;
+    font-size: 8px;
+  }
+
+  .glitch-text {
+    font-size: 12px;
+  }
+}
+
+/* === 紧急布局修复：强制三栏 === */
+.cyber-container {
+  display: grid !important;
+  grid-template-columns: 280px 1fr 280px !important;
+  gap: 20px !important;
+  padding: 20px !important;
+  min-height: 100vh !important;
+  background: var(--bg-void) !important;
+}
+
+/* 确保基础容器使用新样式 */
+.status-panel,
+.code-terminal,
+.log-panel {
+  display: block !important;
+  /* 其他样式会从Kimi的代码中自动继承 */
+}
+
+/* 霓虹灯管效果 */
+.neon-tube {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  margin-top: 10px;
+}
+
+.neon-tube__glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--neon-cyan);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 10px var(--neon-cyan), inset 0 0 10px rgba(106, 175, 242, 0.2);
+}
+
+.neon-tube__core {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.neon-tube__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  transition: width 0.5s ease-in-out;
+  border-radius: 3px;
+  box-shadow: 0 0 10px currentColor, inset 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.neon-tube__glow {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  background: radial-gradient(ellipse, rgba(106, 175, 242, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+ 
+button[class*="bg-"] {
+    font-family: var(--font-pixel, 'Press Start 2P', monospace) !important;
+}
+/* === 修复1：首页标题与特定文本字体 === */
+/* 针对首页大标题 */
+h1, .game-title, .title, [class*="title"] {
+    font-family: var(--font-pixel, 'Press Start 2P', monospace) !important;
+    letter-spacing: 2px !important; /* 增加像素字体的间距 */
+    text-transform: uppercase !important; /* 可选：全部大写更显赛博朋克 */
+}
+
+/* 针对首页副标题、版本号等小字 */
+.subtitle, .version, .system-status, 
+.text-gray-400, .text-opacity-70 { /* 常见Tailwind灰色文字类 */
+    font-family: var(--font-hud, 'Rajdhani', sans-serif) !important;
+}
+
+/* === 修复2：强制覆盖游戏内所有可能文本的兜底规则 === */
+.cyber-container *:not(code):not(pre):not(.code-input) {
+    /* 选中容器内所有元素，但排除代码块和输入框本身 */
+    font-family: var(--font-hud, 'Rajdhani', sans-serif) !important;
+}
+/* === 终极字体修复：全局像素字体覆盖 === */
+
+/* 1. 核心：直接瞄准所有可能包含文本的HTML元素和Tailwind工具类 */
+h1, h2, h3, h4, h5, h6,        /* 所有标题 */
+p, span, div,                  /* 所有文本容器 */
+.font-bold, .font-medium, .font-normal, .font-light, /* 字重类 */
+.text-xs, .text-sm, .text-base, .text-lg, .text-xl, .text-2xl, .text-3xl, /* 字号类 */
+.text-gray-400, .text-gray-500, .text-white, .text-black, /* 颜色类 */
+.text-\\[\\#EBA4D2\\], .text-\\[\\#6AAFF2\\], .text-\\[\\#CC54D0\\], /* 你的自定义颜色类 */
+[class*="text-"]:not(.code-input):not(.code-display *) /* 所有含text-但不包括代码区的类 */
+{
+    font-family: var(--font-pixel, 'Press Start 2P', 'Courier New', monospace) !important;
+    letter-spacing: 0.05em !important; /* 统一像素字体间距 */
+}
+
+/* 2. 统一主要字号规格，解决大小不一 */
+/* 状态数字专用 (如SAN值100%) */
+.text-xl, .text-2xl, .font-bold {
+    font-size: 1.5rem !important; /* 统一调成这个大小 */
+    line-height: 1.2 !important;
+}
+
+/* 中等文本 (如“生存天数”标签) */
+.text-base, .text-lg, .text-sm {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+}
+
+/* 小号文本 (如系统日志、提示) */
+.text-xs {
+    font-size: 0.875rem !important;
+}
+
+/* 3. 特别处理开始页面的大标题 */
+h1.text-4xl, 
+h1.text-5xl, 
+.text-center h1,
+.game-title {
+    font-size: 2.5rem !important;
+    letter-spacing: 0.1em !important;
+    text-shadow: 0 0 10px var(--neon-cyan) !important;
+}
+
+/* 4. 确保代码区域保持等宽字体 (覆盖上面的规则) */
+.code-terminal, .code-display, .code-input,
+pre, code, .monospace, [class*="mono"] {
+    font-family: var(--font-code, 'Courier New', 'Fira Code', monospace) !important;
+}
+/* === 精准修复：首页大标题 === */
+h1.mb-12.text-center {
+    font-family: 'Press Start 2P', monospace !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    text-shadow: 0 0 10px var(--neon-cyan) !important;
+}
+h2.mb-4.text-lg {
+    font-family: 'Press Start 2P', monospace !important;
+}

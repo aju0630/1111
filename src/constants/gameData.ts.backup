@@ -1,0 +1,291 @@
+import type { CodeSnippet, RandomEvent } from '../types/game';
+
+export const CODE_SNIPPETS: CodeSnippet[] = [
+  // === 入门级 (极其简单) ===
+  {
+    id: '1',
+    code: 'console.log("Hello");',
+    difficulty: 'easy',
+    points: 5,
+    description: 'Print hello'
+  },
+  {
+    id: '2',
+    code: 'let score = 0;',
+    difficulty: 'easy',
+    points: 5,
+    description: 'Variable declaration'
+  },
+  {
+    id: '3',
+    code: 'function sayHi() { return "Hi"; }',
+    difficulty: 'easy',
+    points: 5,
+    description: 'Simple function'
+  },
+  {
+    id: '4',
+    code: 'const name = "John";',
+    difficulty: 'easy',
+    points: 5,
+    description: 'String assignment'
+  },
+  {
+    id: '5',
+    code: 'let x = 10; let y = 20;',
+    difficulty: 'easy',
+    points: 8,
+    description: 'Multiple variables'
+  },
+  {
+    id: '6',
+    code: 'const arr = [1, 2, 3];',
+    difficulty: 'easy',
+    points: 8,
+    description: 'Array literal'
+  },
+  {
+    id: '7',
+    code: 'function add(a, b) { return a + b; }',
+    difficulty: 'easy',
+    points: 10,
+    description: 'Simple addition'
+  },
+  {
+    id: '8',
+    code: 'const isTrue = true;',
+    difficulty: 'easy',
+    points: 5,
+    description: 'Boolean value'
+  },
+  {
+    id: '9',
+    code: 'if (x > 5) { console.log("big"); }',
+    difficulty: 'easy',
+    points: 10,
+    description: 'Simple if statement'
+  },
+  {
+    id: '10',
+    code: 'for (let i = 0; i < 5; i++) { }',
+    difficulty: 'easy',
+    points: 12,
+    description: 'For loop'
+  },
+  // === 初级 (简单) ===
+  {
+    id: '11',
+    code: 'const unique = arr => [...new Set(arr)];',
+    difficulty: 'easy',
+    points: 10,
+    description: 'Unique array values'
+  },
+  {
+    id: '12',
+    code: 'const isPalindrome = str => str === str.split("").reverse().join("");',
+    difficulty: 'easy',
+    points: 15,
+    description: 'Palindrome check'
+  },
+  {
+    id: '13',
+    code: 'function hello() { console.log("Hello World"); }',
+    difficulty: 'easy',
+    points: 10,
+    description: 'Basic function declaration'
+  },
+  {
+    id: '14',
+    code: 'const deepClone = obj => JSON.parse(JSON.stringify(obj));',
+    difficulty: 'easy',
+    points: 15,
+    description: 'Deep clone object'
+  },
+  {
+    id: '15',
+    code: 'const factorial = n => n <= 1 ? 1 : n * factorial(n - 1);',
+    difficulty: 'easy',
+    points: 15,
+    description: 'Factorial recursion'
+  },
+  // === 中级 (中等难度) ===
+  {
+    id: '16',
+    code: 'const arr = [1, 2, 3, 4, 5]; const sum = arr.reduce((a, b) => a + b, 0);',
+    difficulty: 'medium',
+    points: 20,
+    description: 'Array reduce method'
+  },
+  {
+    id: '17',
+    code: 'const chunk = (arr, size) => Array.from({ length: Math.ceil(arr.length / size) }, (_, i) => arr.slice(i * size, i * size + size));',
+    difficulty: 'medium',
+    points: 25,
+    description: 'Array chunking'
+  },
+  {
+    id: '18',
+    code: 'const flatten = arr => arr.reduce((flat, item) => Array.isArray(item) ? [...flat, ...flatten(item)] : [...flat, item], []);',
+    difficulty: 'medium',
+    points: 25,
+    description: 'Flatten nested array'
+  },
+  {
+    id: '19',
+    code: 'class Person { constructor(name) { this.name = name; } greet() { return `Hello, ${this.name}`; } }',
+    difficulty: 'medium',
+    points: 30,
+    description: 'Class definition'
+  },
+  {
+    id: '20',
+    code: 'const pipe = (...fns) => x => fns.reduce((v, f) => f(v), x);',
+    difficulty: 'medium',
+    points: 28,
+    description: 'Function composition'
+  },
+  // === 困难级 (复杂算法和高级概念) ===
+  {
+    id: '21',
+    code: 'const fibonacci = n => n <= 1 ? n : fibonacci(n-1) + fibonacci(n-2);',
+    difficulty: 'hard',
+    points: 35,
+    description: 'Recursive Fibonacci'
+  },
+  {
+    id: '22',
+    code: 'async function fetchData() { const response = await fetch("/api/data"); return response.json(); }',
+    difficulty: 'hard',
+    points: 30,
+    description: 'Async/await function'
+  },
+  {
+    id: '23',
+    code: 'const debounce = (func, wait) => { let timeout; return (...args) => { clearTimeout(timeout); timeout = setTimeout(() => func(...args), wait); }; };',
+    difficulty: 'hard',
+    points: 40,
+    description: 'Debounce utility'
+  },
+  {
+    id: '24',
+    code: 'const throttle = (func, limit) => { let inThrottle; return (...args) => { if (!inThrottle) { func(...args); inThrottle = true; setTimeout(() => inThrottle = false, limit); } }; };',
+    difficulty: 'hard',
+    points: 40,
+    description: 'Throttle utility'
+  },
+  {
+    id: '25',
+    code: 'const curry = fn => (...args) => args.length >= fn.length ? fn(...args) : curry(fn.bind(null, ...args));',
+    difficulty: 'hard',
+    points: 45,
+    description: 'Function currying'
+  },
+  {
+    id: '26',
+    code: 'const compose = (...fns) => x => fns.reduceRight((v, f) => f(v), x);',
+    difficulty: 'hard',
+    points: 40,
+    description: 'Right-to-left composition'
+  },
+  {
+    id: '27',
+    code: 'const memoize = fn => { const cache = new Map(); return (...args) => { const key = JSON.stringify(args); return cache.has(key) ? cache.get(key) : (cache.set(key, fn(...args)), cache.get(key)); }; };',
+    difficulty: 'hard',
+    points: 45,
+    description: 'Memoization utility'
+  },
+  {
+    id: '28',
+    code: 'const binarySearch = (arr, target) => { let left = 0, right = arr.length - 1; while (left <= right) { const mid = Math.floor((left + right) / 2); if (arr[mid] === target) return mid; arr[mid] < target ? left = mid + 1 : right = mid - 1; } return -1; };',
+    difficulty: 'hard',
+    points: 50,
+    description: 'Binary search'
+  },
+  {
+    id: '29',
+    code: 'const quickSort = arr => arr.length <= 1 ? arr : [...quickSort(arr.slice(1).filter(x => x < arr[0])), arr[0], ...quickSort(arr.slice(1).filter(x => x >= arr[0]))];',
+    difficulty: 'hard',
+    points: 50,
+    description: 'QuickSort algorithm'
+  },
+  {
+    id: '30',
+    code: 'const promisify = fn => (...args) => new Promise((resolve, reject) => fn(...args, (err, result) => err ? reject(err) : resolve(result)));',
+    difficulty: 'hard',
+    points: 45,
+    description: 'Callback to promise'
+  }
+];
+
+export const RANDOM_EVENTS: RandomEvent[] = [
+  {
+    id: '1',
+    title: '咖啡时间',
+    description: '你喝了一杯香浓的咖啡，精神焕发！',
+    effect: { san: 10, score: 0 },
+    type: 'positive'
+  },
+  {
+    id: '2',
+    title: 'Bug出现',
+    description: '发现了一个难以修复的Bug，让你感到沮丧。',
+    effect: { san: -15, score: 0 },
+    type: 'negative'
+  },
+  {
+    id: '3',
+    title: '代码审查',
+    description: '同事称赞你的代码质量很高！',
+    effect: { san: 5, score: 10 },
+    type: 'positive'
+  },
+  {
+    id: '4',
+    title: '加班到深夜',
+    description: '项目紧急，不得不加班，身心俱疲。',
+    effect: { san: -20, score: 5 },
+    type: 'negative'
+  },
+  {
+    id: '5',
+    title: '技术分享',
+    description: '你在团队分享会上展示了自己的技术心得。',
+    effect: { san: 8, score: 15 },
+    type: 'positive'
+  },
+  {
+    id: '6',
+    title: '需求变更',
+    description: '客户又双叒叕改需求了！心态爆炸。',
+    effect: { san: -25, score: 0 },
+    type: 'negative'
+  },
+  {
+    id: '7',
+    title: '重构成功',
+    description: '你成功重构了一段复杂的代码，效率提升明显！',
+    effect: { san: 12, score: 20 },
+    type: 'positive'
+  },
+  {
+    id: '8',
+    title: '生产环境事故',
+    description: '代码在生产环境出现了问题，压力山大。',
+    effect: { san: -30, score: -10 },
+    type: 'negative'
+  },
+  {
+    id: '9',
+    title: '学习新技术',
+    description: '你掌握了新的编程技巧，感到充实。',
+    effect: { san: 10, score: 5 },
+    type: 'positive'
+  },
+  {
+    id: '10',
+    title: 'Deadline压力',
+    description: '项目截止日期临近，时间不够用。',
+    effect: { san: -15, score: 0 },
+    type: 'negative'
+  }
+];

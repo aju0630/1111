@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 确保根节点填满视口，避免黑屏/空白 */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100%;
+  height: 100%;
+}
+
+#root {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-container,
+.page-transition {
+  min-height: 100%;
+  width: 100%;
+}

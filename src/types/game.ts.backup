@@ -1,0 +1,41 @@
+export interface CodeSnippet {
+  id: string;
+  code: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  points: number;
+  description: string;
+}
+
+export interface RandomEvent {
+  id: string;
+  title: string;
+  description: string;
+  effect: {
+    san: number;
+    score: number;
+  };
+  type: 'positive' | 'negative' | 'neutral';
+}
+
+export interface GameState {
+  san: number; // Sanity value (0-100)
+  day: number; // Current day
+  score: number; // Player score
+  currentSnippet: CodeSnippet | null;
+  isPlaying: boolean;
+  isPaused: boolean;
+  typedCode: string;
+  currentEvent: RandomEvent | null;
+  showEvent: boolean;
+  gameOver: boolean;
+  startTime: number | null;
+  endTime: number | null;
+}
+
+export interface GameStats {
+  totalTyped: number;
+  correctTyped: number;
+  accuracy: number;
+  wpm: number;
+  timeElapsed: number;
+}
